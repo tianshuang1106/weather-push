@@ -1,0 +1,22 @@
+name: Daily Weather Push
+
+on:
+  schedule:
+    # 每天 21:00 CST = 13:00 UTC
+    - cron: '0 13 * * *'
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deps
+        run: pip install requests
+      - name: Push weather
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: python work/weather_push.py --city 上海 --push
