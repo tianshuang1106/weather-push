@@ -161,7 +161,8 @@ def format_message(data, city_name):
     ])
 def push_to_wechat(message):
     """通过 PushPlus 推送到微信"""
-    if not PUSHPLUS_TOKEN:
+    token = os.environ.get("PUSHPLUS_TOKEN", PUSHPLUS_TOKEN)
+    if not token:
         print("⚠️ 未配置 PUSHPLUS_TOKEN，跳过微信推送")
         return False
 
@@ -217,7 +218,7 @@ def main():
 
         if do_push:
             push_to_wechat(message)
-        elif PUSHPLUS_TOKEN:
+        elif PUSHPLUS_TOKEN or os.environ.get("PUSHPLUS_TOKEN"):
             push_to_wechat(message)
 
     except requests.exceptions.RequestException as e:
